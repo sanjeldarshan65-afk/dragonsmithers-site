@@ -141,9 +141,30 @@
     <div class="wrap">
       <div class="band-head">
         <h2 id="projects-title">Projects</h2>
-        <p>Systems I built and run myself, with the stack used for each. The first three have full write-ups on the <a href="/blog/">blog</a>: the setup, an architecture diagram, and what broke.</p>
+        <p>Systems I built and run myself, with the stack used for each. Wazuh, Proxmox, and Trail Window have full write-ups on the <a href="/blog/">blog</a>: the setup, an architecture diagram, and what broke.</p>
       </div>
       <div class="projects">
+
+        <article class="proj">
+          <aside>
+            <span class="state"><i></i>Live</span>
+            <div class="stack">TypeScript<br>PostgreSQL / PGlite<br>Node.js, Express<br>Playwright</div>
+          </aside>
+          <div>
+            <h3>Forge Shift: manufacturing downtime and shift handoff</h3>
+            <ul>
+              <li>Trace production downtime from a shift-level total to the incidents that caused it.</li>
+              <li>Follow a stop from operator report to supervisor assignment and maintenance resolution.</li>
+              <li>PostgreSQL splits stops at shift boundaries, merges overlapping downtime, and prevents duplicate machine events.</li>
+            </ul>
+            <div class="links">
+              <a href="/forge-shift/" class="case">Live demo</a>
+              <a href="/forge-shift/forge-shift-walkthrough.mp4">60-second walkthrough</a>
+              <a href="https://github.com/sanjeldarshan65-afk/forge-shift" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+
 
         <article class="proj">
           <aside>
