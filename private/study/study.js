@@ -1,14 +1,12 @@
 /* The study site under /private/study/. Plain JS, no build step.
    Content: private/study/data.json, locked with the same password and the same tool (tools/lock.html)
    as /private/. The readable source is private-src/study.json on your computer (gitignored).
-   After unlocking, the decrypted content is kept in sessionStorage so moving between study pages
-   doesn't ask again; closing the tab (or "Lock") forgets it. Progress (ids and scores only, no
-   content) is kept in localStorage. No network requests except the one locked file. */
+   Decrypted content stays in memory for the current page. Progress remains in localStorage.
+   No network requests except the locked file. */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const PAGE = document.body.dataset.study || 'home';
-  const CONTENT_KEY = 'study-content';
   const PROGRESS_KEY = 'study-progress';
   const ROOT = '/private/study/';
 
@@ -18,11 +16,8 @@
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
   if (!form || !app) return;
 
-  const session = {
-    get() { try { return sessionStorage.getItem(CONTENT_KEY); } catch { return null; } },
-    set(v) { try { sessionStorage.setItem(CONTENT_KEY, v); } catch { /* storage blocked: unlock per page */ } },
-    clear() { try { sessionStorage.removeItem(CONTENT_KEY); } catch { /* storage blocked */ } },
-  };
+  // Remove plaintext cached by older versions.
+  try { sessionStorage.removeItem('study-content'); } catch { /* storage blocked */ }
 
   /* ---------- Progress (localStorage) ---------- */
   const progress = (() => {
@@ -694,8 +689,8 @@
     else if (PAGE === 'cheatsheet') body = renderCheatsheet(D);
     else body = [h('p', {}, 'Unknown page.')];
     const lock = h('button', { type: 'button', class: 'btn small' }, 'Lock');
-    lock.addEventListener('click', () => { session.clear(); location.reload(); });
-    app.replaceChildren(nav(), h('div', { class: 'study-body' }, body), h('div', { class: 'study-actions no-print study-foot' }, lock, h('span', { class: 'muted small' }, 'Unlocked for this tab. Closing it locks the study site again.')));
+    lock.addEventListener('click', () => location.reload());
+    app.replaceChildren(nav(), h('div', { class: 'study-body' }, body), h('div', { class: 'study-actions no-print study-foot' }, lock, h('span', { class: 'muted small' }, 'Unlocked for this page. Other study sections require the password again.')));
     const lede = $('.page-head .lede');
     if (lede) lede.textContent = sec ? sec.blurb : lede.dataset.unlocked || lede.textContent;
   }
@@ -708,9 +703,6 @@
     draw();
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
-
-  const cached = session.get();
-  if (cached) { try { show(cached); return; } catch { session.clear(); } }
 
   const say = (text, bad = false) => { status.textContent = text; status.classList.toggle('is-error', bad); };
   let data = null;
@@ -730,7 +722,6 @@
     try {
       const json = await window.VaultCrypto.decrypt(data, input.value);
       input.value = '';
-      session.set(json);
       show(json);
       $('.study-nav [aria-current]')?.focus();
     } catch {
