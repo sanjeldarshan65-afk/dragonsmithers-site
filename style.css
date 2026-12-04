@@ -580,6 +580,52 @@ h3 { font-size: 19px; line-height: 1.25; font-weight: 700; }
 .sheet-intro .lab p { color: var(--ink); font-size: 16px; max-width: none; }
 .sheet-intro .lab p span, .sheet-intro .lab figcaption { color: var(--muted); font-size: 14px; }
 
+/* Magic UI-inspired grid and signal pass for the homepage lab diagram. */
+.sheet-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ember) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ember) 16%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 46% 70% at 78% 51%, black, transparent 93%);
+}
+.lab-host {
+  position: relative;
+}
+.lab-host::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(110deg, transparent 33%, var(--molten) 50%, transparent 67%) 100% 50% / 280% 100% no-repeat;
+  mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  mask-composite: exclude;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab-host::after { animation: lab-border-beam 1250ms ease-out 650ms both; }
+  @keyframes lab-border-beam {
+    0% { background-position: 100% 50%; opacity: 0; }
+    18%, 74% { opacity: 1; }
+    100% { background-position: 0 50%; opacity: 0; }
+  }
+}
+@media (max-width: 700px) {
+  .sheet-head::before {
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse 75% 46% at 58% 70%, black, transparent 96%);
+  }
+}
+@media print {
+  .sheet-head::before, .lab-host::after { display: none; }
+}
+
 /* Private Watch tab */
 .watch-form { display: grid; gap: 10px; max-width: 580px; }
 .watch-form input:not([type="checkbox"]), .watch-form select { width: 100%; min-height: 48px; padding: 10px 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--field-line); border-radius: 6px; font: inherit; }
