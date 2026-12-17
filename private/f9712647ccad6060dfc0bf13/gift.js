@@ -19,7 +19,7 @@ async function load(){
     const data=new Uint8Array(await response.arrayBuffer());
     const movie=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.subarray(12));
     video.src=URL.createObjectURL(new Blob([movie],{type:'video/mp4'}));
-    button.textContent='open your surprise';
+    button.textContent='i made you something';
     button.disabled=false;
     button.onclick=async()=>{
       video.controls=true;
@@ -34,12 +34,3 @@ async function load(){
 }
 video.onended=()=>{video.controls=false;cover.hidden=false;button.textContent='play again'};
 load();
-const sky=document.querySelector('.sky');
-for(let i=0;i<160;i++){
-  const x=Math.random()*100,y=Math.random()*100;
-  if(x>18&&x<82&&y>11&&y<89) continue;
-  const star=document.createElement('i');
-  const size=(1+Math.random()*2)+'px';
-  Object.assign(star.style,{left:x+'%',top:y+'%',width:size,height:size,animationDelay:-Math.random()*6+'s'});
-  sky.append(star);
-}

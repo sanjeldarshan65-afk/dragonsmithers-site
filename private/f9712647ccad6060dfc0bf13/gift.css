@@ -1,27 +1,17 @@
-@font-face{font-family:Script;src:url(dancing-script-latin-700-normal.woff2)}
-@font-face{font-family:DM;src:url(dm-sans-latin-700-normal.woff2)}
+@font-face{font-family:Pen;src:url(pen.woff2);font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#000;color:#fff4ed;text-align:center}
+body{margin:0;background:black;color:#302b28;text-align:center}
 main{height:100vh;height:100dvh}
 video,section{width:100%;height:100%}
 video{object-fit:contain}
 video:has(+section:not([hidden])),[hidden]{display:none}
-section{position:relative;isolation:isolate;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% 42%,#85446a55,transparent 52%),linear-gradient(#170f2f,#39204e 58%,#875283)}
-.sky{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
-.clouds{position:absolute;bottom:0;left:0;width:100%;height:26%}
-.moon{position:absolute;width:clamp(38px,6vw,76px);left:13%;top:12%;filter:drop-shadow(0 0 17px #ffc48377)}
-.sky i{position:absolute;border-radius:50%;background:#ffe4cf;box-shadow:0 0 6px #ffb9ec;animation:blink 4s infinite alternate}
-.sky i:nth-child(8n){clip-path:polygon(50% 0,62% 40%,100% 50%,62% 60%,50% 100%,38% 60%,0 50%,38% 40%);transform:scale(4)}
-.letter{padding:26px 0;position:relative}
-.mail{display:block;margin:auto;width:min(69vw,42svh,340px);filter:drop-shadow(0 10px 22px #ff699a40);animation:drift 4s ease-in-out infinite}
-h1{font:normal clamp(28px,min(8vw,5svh),52px)/1.16 Georgia,serif;letter-spacing:-.035em;margin:2.6svh 0 4svh}
-strong{display:block;color:#ffbad6;font:normal clamp(66px,min(21vw,13svh),132px)/1.14 Script,cursive;text-shadow:0 0 26px #ff74b142}
-button{font:17px DM,sans-serif;color:#421b39;padding:18px 32px;border:1px solid #fff2df;border-radius:60px;background:linear-gradient(#ffe3de,#ffb9d1);box-shadow:0 5px 0 #bd5f8c,0 10px 36px #ff76b340;cursor:pointer;transition:transform .2s}
-button:not(:disabled)::after{content:" →";margin-left:8px}
-button:hover{transform:translateY(-3px)}
-button:active{transform:translateY(3px)}
-small{display:block;margin:3.6svh 0 0;color:#ffe4ed;font:normal 25px Script,cursive}
-@keyframes drift{50%{transform:translateY(-7px) rotate(2deg)}}
-@keyframes blink{from{opacity:.18}to{opacity:.95}}
-@media(max-width:600px){.clouds{height:18%}.moon{left:8%;top:7%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+section{display:grid;overflow:auto;background:#faf5e9;padding:18px}
+.letter{margin:auto;width:min(100%,430px);padding:4vh 0}
+h1{font:normal clamp(32px,6vh,48px)/1 Pen,cursive;margin:0;transform:rotate(-4deg)}
+strong{display:block;font:normal clamp(72px,13vh,108px)/1 Pen,cursive;color:#b63234}
+svg{display:block;height:clamp(155px,32vh,280px);max-width:100%;margin:3vh auto 4vh;transform:rotate(-5deg)}
+button{background:none;border:0;color:inherit;cursor:pointer;font:italic 19px Georgia,serif;padding:12px 4px;position:relative}
+button:enabled:after{content:" ↗";color:#ad3030}
+button:before{content:"";position:absolute;inset:auto 0 4px;height:5px;border-top:2px solid #bd4341;border-radius:50%;transform:rotate(-1deg)}
+button:hover{color:#ad3030}
+small{display:block;font:28px Pen,cursive;margin:5vh 8% 0 0;text-align:right;transform:rotate(-5deg)}
